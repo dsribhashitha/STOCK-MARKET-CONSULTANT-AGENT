@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Live Stock Market Dashboard</h1>
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('home')">Home</button>
+            <button class="tab-button" onclick="openTab('analysis')">Analysis</button>
+            <button class="tab-button" onclick="openTab('learn')">Learn</button>
+        </div>
+
+        <div id="home" class="tab-content active">
+            <div id="live-stock-prices">
+                <h2>Live Prices</h2>
+                <ul id="stock-list"></ul>
+            </div>
+            <div class="search-section">
+                <input type="text" id="company-input" placeholder="Enter company name...">
+                <button id="search-button">Search</button>
+            </div>
+            <canvas id="stock-chart" width="400" height="200"></canvas>
+        </div>
+
+        <div id="analysis" class="tab-content">
+            <div id="chatbot">
+                <h2>Investment Analysis Chatbot</h2>
+                <textarea id="chat-input" placeholder="Ask about your investment..."></textarea>
+                <button id="chat-button">Analyze</button>
+                <div id="chat-output"></div>
+            </div>
+        </div>
+
+        <div id="learn" class="tab-content">
+            <h2>Learn About Stock Markets</h2>
+            <h3>Quizzes</h3>
+            <div id="quiz-container"></div>
+            <button id="start-quiz-button">Start Quiz</button>
+            <div id="quiz-result"></div>
+
+            <h3>Learning Modules</h3>
+            <div class="learning-module-list">
+                <div class="learning-module">
+                    <h4>Fundamentals of Investing</h4>
+                    <p>Explore the basic concepts of investing, including risk, return, and diversification.</p>
+                    <button class="start-module-button">Start Module</button>
+                </div>
+                <div class="learning-module">
+                    <h4>Stock Market Indicators</h4>
+                    <p>Learn about the key indicators used to analyze stock market performance.</p>
+                    <button class="start-module-button">Start Module</button>
+                </div>
+                <div class="learning-module">
+                    <h4>Trading Strategies</h4>
+                    <p>Discover different trading strategies and their potential risks and rewards.</p>
+                    <button class="start-module-button">Start Module</button>
+                </div>
+            </div>
+            <!-- Modal for module content -->
+            <div id="module-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" id="close-modal">&times;</span>
+                    <div id="module-modal-body"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <!-- Learning Module Modal -->
+    <div id="module-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <div id="module-modal-body"></div>
+        </div>
+    </div>
+</body>
+</html>
